@@ -1,7 +1,7 @@
 // Three agents read a writer's scene. Each one sees only what its job allows.
 //   listener  the scene up to the cut, and nothing after it
 //   checker   the writer's question, the listener's question, and the text on both sides of the cut
-//   scout     everything, and writes an English brief for an editor
+//   scout     the scene up to the cut and both questions, and writes an English brief for an editor
 // If the ending did not land, the checker picks one other cut and the listener hears that one fresh.
 // Nobody gives a score. A person decides.
 
@@ -20,10 +20,9 @@ const squash = (t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").t
 /** A quote counts only if those words really are in the text the agent was given. */
 export const isQuoted = (quote, text) => { const q = squash(quote); return q.length > 0 && ` ${squash(text)} `.includes(` ${q} `); };
 
-/** Keep the end of what was heard and the start of what follows: that is where the cut works. */
+/** Keep the end of what was heard: that is where the cut works. */
 export const heard = (beats, cut, max = 700) => words(beats.slice(0, cut + 1).join("\n\n")).length <= max
   ? beats.slice(0, cut + 1).join("\n\n") : words(beats.slice(0, cut + 1).join("\n\n")).slice(-max).join(" ");
-export const heldBack = (beats, cut, max = 400) => { const t = beats.slice(cut + 1).join("\n\n"); return words(t).length <= max ? t : words(t).slice(0, max).join(" "); };
 
 export function parseInput(body) {
   const { lang, ui, beats, cut, question, rights } = body || {};
@@ -44,7 +43,7 @@ async function ask(call, role, system, user, check) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const note = attempt ? `\n\nYour last reply was rejected: ${last.message}. Follow the JSON format exactly.` : "";
-        const raw = await call({ model, system: `${system}\n${RULE}`, user: user + note });
+        const raw = await call({ model, role, system: `${system}\n${RULE}`, user: user + note });
         const json = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
         return { ...check(json), model };
       } catch (error) { last = error; if (error.status || error.name === "TimeoutError") break; }
@@ -56,10 +55,10 @@ async function ask(call, role, system, user, check) {
 const listen = (call, input, cut) => {
   const story = heard(input.beats, cut);
   return ask(call, "listener",
-    `You are hearing an audio series for the first time. The episode has just stopped. You know only what was played. Say what you now want to find out. Write "waiting_for" in ${LANGUAGE[input.ui]}.
-Format: {"left_open": true or false, "waiting_for": "the one question you most want answered, at most 20 words", "quote": "3 to 12 words copied exactly from the story, in its own language, that made you ask"}
-If the story left you nothing to wait for, set left_open to false and say why in waiting_for.`,
-    `<story>\n${story}\n</story>`,
+    `You are hearing an audio series for the first time. The episode has just stopped. You know only what was played. Decide honestly whether anything is still open.
+Open means that when it stops, someone faces an unanswered question, a danger, a choice or an event nobody has explained. If the problem was solved and people are at rest, nothing is open. Never invent curiosity about a small detail or a joke. Many episodes do end with nothing open.
+Format: {"last_situation": "at most 12 words on how things stand when it stops", "left_open": true or false, "waiting_for": "if open, the one question you most want answered, at most 20 words. If not open, one short sentence on what was settled", "quote": "3 to 12 words copied exactly from the story, in its own language, that show this"}`,
+    `<story>\n${story}\n</story>\n\nWrite "waiting_for" in ${LANGUAGE[input.ui]}, whatever language these instructions are in.`,
     (j) => {
       if (typeof j.left_open !== "boolean") throw new Error("left_open must be true or false");
       if (!isQuoted(text(j.quote, 200), story)) throw new Error("the quote is not in the story");
@@ -68,17 +67,25 @@ If the story left you nothing to wait for, set left_open to false and say why in
 };
 
 const check = (call, input, first) => ask(call, "checker",
-  `You check whether an episode ending does what its writer meant. You compare two questions and read the text on both sides of the cut. Write "note" in ${LANGUAGE[input.ui]}.
-Format: {"match": "yes" or "partly" or "no", "answered": "before" or "after" or "not yet", "note": "at most 30 words on what the listener did or did not pick up", "other_cut": a paragraph number or null}
-match: is the listener waiting for the same thing the writer meant?
-answered: where the story answers the writer's question. "before" means before the cut, "after" means in the held-back text, "not yet" means neither.
-other_cut: only if match is "no" or answered is "before", give the number of a different paragraph after which to stop. Otherwise null.`,
-  `Writer's question: ${input.question}\nListener's question: ${first.waitingFor}\nThe episode stops after paragraph ${input.cut + 1}.\n\n<story>\n${numbered(input)}\n</story>`,
+  `You check whether an episode ending does what its writer meant. Do three separate steps.
+Step 1: read EVERY paragraph, before and after the stop, and find the first one that settles the WRITER'S question. Ignore the listener's question in this step. First write the answer itself in "answer". An event can be an answer: if the question is whether something happens, the paragraph where it happens settles it. If the question asks who or why, the text must actually say who or why; a hint, a new clue or a related line is not an answer. If you cannot state the answer from the text, use null for all three answer fields.
+Step 2: compare the two questions. "yes" means they ask for the same thing, "partly" means they overlap, "no" means they are about different things.
+Step 3: suggest another paragraph after which to stop, only if match is "no" or the answer comes before the stop. It must come earlier than the answer. Otherwise null.
+Format: {"answer": "the answer in at most 12 words" or null, "answer_paragraph": number or null, "answer_quote": "3 to 12 words copied exactly from that paragraph" or null, "match": "yes" or "partly" or "no", "other_cut": number or null}`,
+  `Writer's question: ${input.question}\nListener ${first.leftOpen ? "is waiting to find out" : "is not waiting for anything"}: ${first.waitingFor}\nThe episode stops after paragraph ${input.cut + 1}.\n\n<story>\n${numbered(input)}\n</story>`,
   (j) => {
-    const match = oneOf(j.match, ["yes", "partly", "no"]), answered = oneOf(j.answered, ["before", "after", "not yet"]);
-    const wanted = match === "no" || answered === "before";
-    const n = Number.isInteger(j.other_cut) ? j.other_cut - 1 : null;
-    return { match, answered, note: text(j.note, 320), otherCut: wanted && n !== null && n >= 0 && n < input.beats.length && n !== input.cut ? n : null };
+    const match = first.leftOpen ? oneOf(j.match, ["yes", "partly", "no"]) : "no";
+    let at = null;
+    if (j.answer && Number.isFinite(j.answer_paragraph)) {
+      at = j.answer_paragraph - 1;
+      if (!Number.isInteger(at) || !input.beats[at]) throw new Error("answer_paragraph is not a paragraph number");
+      if (!isQuoted(text(j.answer_quote, 200), input.beats[at])) throw new Error("answer_quote is not in that paragraph");
+    }
+    const answered = at === null ? "not yet" : at <= input.cut ? "before" : "after";
+    const n = Number.isInteger(j.other_cut) ? j.other_cut - 1 : -1;
+    // Another cut must leave something held back and must not give the answer away.
+    const useful = (match === "no" || answered === "before") && n >= 0 && n < input.beats.length - 1 && n !== input.cut && (at === null || n < at);
+    return { match, answered, answerQuote: at === null ? "" : text(j.answer_quote, 200), otherCut: useful ? n : null };
   });
 
 /** Paragraphs near the cut, with their real numbers. */
@@ -87,11 +94,11 @@ export function numbered({ beats, cut }) {
     .map(([i, b]) => `[${i + 1}] ${words(b).slice(0, 160).join(" ")}${i === cut ? "\n--- the episode stops here ---" : ""}`).join("\n");
 }
 
-const scout = (call, input, first, second) => ask(call, "scout",
-  `You brief an editor who does not read ${LANGUAGE[input.lang]}. Write everything in English.
-Format: {"story": "what happens up to the cut, at most 45 words", "ending": "a faithful English translation of the last paragraph before the cut", "ask_writer": "the one question the editor should ask this writer next, at most 25 words"}
+const scout = (call, input, first) => ask(call, "scout",
+  `You brief an editor who does not read ${LANGUAGE[input.lang]}. Write everything in English. Report only what the text says. Do not explain, guess or add anything.
+Format: {"story": "what happens, at most 45 words", "ending": "a faithful, complete English translation of the last paragraph", "ask_writer": "one question for the writer about the series as a whole that this scene cannot answer, such as its length, whether it is finished, or what drives the next episodes. At most 25 words"}
 Do not recommend accepting or rejecting the writer.`,
-  `Writer's open question: ${input.question}\nA first-time listener wanted to know: ${first.waitingFor}\nChecker's note: ${second.note}\nAudio rights: ${RIGHTS[input.rights]}\n\n<story>\n${heard(input.beats, input.cut)}\n</story>\n<last_paragraph>\n${words(input.beats[input.cut]).slice(-160).join(" ")}\n</last_paragraph>\n<held_back>\n${heldBack(input.beats, input.cut, 200)}\n</held_back>`,
+  `Writer's open question: ${input.question}\nA first-time listener said: ${first.waitingFor}\n\n<story>\n${heard(input.beats, input.cut)}\n</story>\n<last_paragraph>\n${words(input.beats[input.cut]).slice(-160).join(" ")}\n</last_paragraph>`,
   (j) => ({ story: text(j.story, 500), ending: text(j.ending, 1600), askWriter: text(j.ask_writer, 300), rights: RIGHTS[input.rights] }));
 
 /** Runs the crew and reports each result as soon as it exists. */
@@ -104,5 +111,5 @@ export async function runCrew(input, call, report) {
     const again = await listen(call, input, second.otherCut).catch(() => null);
     if (again) report({ agent: "relisten", cut: second.otherCut, ...again });
   }
-  report({ agent: "scout", ...(await scout(call, input, first, second)) });
+  report({ agent: "scout", ...(await scout(call, input, first)) });
 }

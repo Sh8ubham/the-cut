@@ -9,7 +9,7 @@ const beats = splitScene(SAMPLES.de);
 const body = { lang: "de", ui: "en", beats, cut: 4, question: "Wer ist die Frau?", rights: "me" };
 const good = {
   listener: { left_open: true, waiting_for: "Who is behind the door?", quote: "Hier wohnt keine Mama" },
-  checker: { match: "yes", answered: "not yet", note: "Both ask who the woman is.", other_cut: null },
+  checker: { answer: null, answer_paragraph: null, answer_quote: null, match: "yes", other_cut: null },
   scout: { story: "Jana's key no longer fits.", ending: "Jana took a step back.", ask_writer: "Is the series finished?" },
 };
 const roleOf = (system) => (system.includes("for the first time") ? "listener" : system.includes("You check") ? "checker" : "scout");
@@ -17,7 +17,7 @@ const roleOf = (system) => (system.includes("for the first time") ? "listener" :
 function fake(replies = {}) {
   const log = [], left = structuredClone(replies);
   const call = async (request) => {
-    const role = roleOf(request.system); log.push({ role, ...request });
+    const role = roleOf(request.system); log.push({ ...request, role });
     const list = left[role]; const answer = list ? (list.length > 1 ? list.shift() : list[0]) : good[role];
     if (answer?.status) throw Object.assign(new Error("service"), answer);
     return typeof answer === "string" ? answer : JSON.stringify(answer);
@@ -45,7 +45,7 @@ test("an invented quote is rejected, then retried", async () => {
 });
 test("a missed ending sends one other cut to a fresh listener, once", async () => {
   const { out, log } = await run({
-    checker: [{ match: "no", answered: "before", note: "It was already answered.", other_cut: 3 }],
+    checker: [{ answer: "Someone else", answer_paragraph: 4, answer_quote: "Hier wohnt keine Mama", match: "no", other_cut: 3 }],
     listener: [good.listener, { ...good.listener, quote: "Drinnen ging das Radio aus" }],
   });
   assert.deepEqual(out.map((e) => e.agent), ["listener", "checker", "relisten", "scout"]);
@@ -54,8 +54,23 @@ test("a missed ending sends one other cut to a fresh listener, once", async () =
   assert.ok(second.includes(beats[2]) && !second.includes(beats[3]));
 });
 test("another cut is ignored when the ending worked or the number is wrong", async () => {
-  for (const c of [{ match: "yes", answered: "after", other_cut: 2 }, { match: "no", answered: "after", other_cut: 99 }, { match: "no", answered: "after", other_cut: 5 }])
-    assert.ok(!(await run({ checker: [{ note: "x", ...c }] })).out.some((e) => e.agent === "relisten"));
+  const at4 = { answer: "Someone else", answer_paragraph: 4, answer_quote: "Hier wohnt keine Mama" };
+  for (const c of [{ match: "yes", other_cut: 2 }, { match: "no", other_cut: 99 }, { match: "no", other_cut: 5 }, { match: "no", other_cut: beats.length }, { ...at4, match: "no", other_cut: 4 }, { ...at4, match: "no", other_cut: 7 }])
+    assert.ok(!(await run({ checker: [{ ...c }] })).out.some((e) => e.agent === "relisten"), JSON.stringify(c));
+});
+test("the code, not the model, decides whether the answer came before or after the cut", async () => {
+  const at = async (n, quote) => (await run({ checker: [{ ...good.checker, answer: "It happens", answer_paragraph: n, answer_quote: quote }] })).out[1].answered;
+  assert.equal(await at(4, "Hier wohnt keine Mama"), "before");
+  assert.equal(await at(7, "die Tür öffnete sich einen Spalt"), "after");
+  await assert.rejects(at(7, "Hier wohnt keine Mama"), /not in that paragraph/);
+});
+test("a listener who is not waiting for anything never counts as a match", async () => {
+  const { out } = await run({ listener: [{ ...good.listener, left_open: false }] });
+  assert.equal(out[1].match, "no");
+});
+test("the scout never receives the text after the cut", async () => {
+  const { log } = await run(); const seen = log.find((l) => l.role === "scout"); const sent = seen.system + seen.user;
+  for (const b of beats.slice(5)) assert.ok(!sent.includes(b), b);
 });
 test("a busy model hands over to the next one, and broken replies stop cleanly", async () => {
   const { out, log } = await run({ checker: [{ status: 429 }, good.checker] });

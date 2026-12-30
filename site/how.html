@@ -73,10 +73,11 @@
 <p>After you cut your own scene, you can ask three open-source AI models to read it. Each has one job and sees only what that job needs.</p>
 <ul>
 <li><strong>The first listener</strong> gets only the text before your cut. It says what it is waiting to find out and quotes the line that made it ask.</li>
-<li><strong>The checker</strong> compares that with the question you wrote, and looks for where the story answers it. If the ending did not land, it can pick one other cut, and a new listener hears that version from the start.</li>
+<li><strong>The checker</strong> compares that with the question you wrote, and looks for where the story answers it. If the ending did not work, it can pick one other cut, and a new listener hears that version from the start.</li>
 <li><strong>The scout</strong> writes a short brief in English, so an editor who does not read German, French or Spanish can follow the scene.</li>
 </ul>
 <p>They are separate because a reader who has seen the answer cannot tell you whether the ending works. The code rejects any quote that is not in your text. No agent gives a score, and one AI reader is not an audience.</p>
+<p>I tested them on two short stories in all three languages, where I knew the right answers. The first version got 8 of 16 right. After fixes, a second story I had kept aside passed 14 of 15 checks. That is a small test, and answers vary, so <a href="https://github.com/Sh8ubham/the-cut#how-well-they-work">read the results</a> before trusting them.</p>
 <p>The models are gpt-oss-20b, gpt-oss-120b and Qwen3.8-27B, all under the Apache 2.0 licence. An outside company runs them, and the page names it next to the button. Your scene is sent only when you press that button, and this site keeps no copy. The <a href="https://github.com/Sh8ubham/the-cut/blob/main/site/api/_crew.mjs">agent code is public</a>.</p>
 <h2>How it was built</h2>
 <p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The nine scenes use no AI while you play. AI runs only if you cut your own scene and ask the agents to read it. The voice comes from your browser. If the browser only has an online voice, the page asks before it reads your scene with it.</p>

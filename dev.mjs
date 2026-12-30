@@ -1,4 +1,4 @@
-// Local server: the static site plus the agents function. Put the settings listed in site/api/agents.mjs in .env.local to turn the agents on.
+// Local server: the static site plus the agents function. Put the settings listed in site/api/_host.mjs in .env.local to turn the agents on.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";

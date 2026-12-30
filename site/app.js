@@ -210,7 +210,7 @@ function crewBlock(event, t, lang) {
   const block = (title, job, ...rows) => h("section", { class: "agent" }, h("h3", {}, title), h("p", { class: "small" }, `${job} ${c.madeBy(event.model)}`), rows);
   const listener = () => h("dl", {}, field(event.leftOpen ? c.wants : c.nothing, event.waitingFor), field(c.because, event.quote, lang));
   if (event.agent === "listener") return block(c.listener, c.listenerJob, listener());
-  if (event.agent === "checker") return block(c.checker, c.checkerJob, h("p", { class: "finding" }, `${c.match[event.match]} ${c.answered[event.answered]}`), h("p", {}, event.note));
+  if (event.agent === "checker") return block(c.checker, c.checkerJob, h("p", { class: "finding" }, `${c.match[event.match]} ${c.answered[event.answered]}`), event.answerQuote && h("p", { lang }, h("q", {}, event.answerQuote)));
   if (event.agent === "relisten") return block(c.relisten(event.cut + 1), c.relistenJob, listener());
   if (event.agent === "scout") return block(c.scout, c.scoutJob, h("dl", {}, field(c.story, event.story, "en"), field(c.ending, event.ending, "en"), field(c.ask, event.askWriter, "en"), field(c.rights, event.rights, "en")));
   if (event.agent === "error") return h("p", { class: "error" }, event.busy ? c.busy : c.failed);
