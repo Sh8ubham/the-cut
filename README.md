@@ -15,7 +15,23 @@ python -m http.server 4178 --directory site
 npm test
 ```
 
-The site is plain HTML, CSS and JavaScript, with no build step and no AI calls.
+The site is plain HTML, CSS and JavaScript, with no build step. One small server function runs the agents.
+
+## The agents
+
+When a writer finishes their own scene, they can ask three agents to read it. Nothing is sent until they press the button.
+
+| Agent | Sees | Does |
+| --- | --- | --- |
+| First listener | Only the text before the cut | Says what it is waiting to find out, and quotes the line that made it ask |
+| Checker | Both questions and both sides of the cut | Says whether the writer's question came across, and may pick one other cut |
+| Scout | Everything | Writes an English brief for an editor who does not read the language |
+
+If the checker picks another cut, a new listener hears that version from the start. The code rejects any quote that is not in the text, and no agent gives a score.
+
+The models are open-weight and Apache 2.0 licensed: gpt-oss-20b, gpt-oss-120b and Qwen3.8-27B. They run on Groq's free plan, which has a daily limit. If the limit is reached, the rest of the site still works. The logic is in `site/api/_crew.mjs`, with no agent framework.
+
+To run it locally, put `GROQ_API_KEY=...` in `.env.local` (ignored by git), then run `node dev.mjs`. Without a key the agents section stays hidden.
 
 ## The finding
 

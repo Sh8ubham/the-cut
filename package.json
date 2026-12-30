@@ -1,1 +1,1 @@
-{"name":"the-cut","private":true,"type":"module","scripts":{"test":"node --test test.mjs"}}
+{"name":"the-cut","private":true,"type":"module","scripts":{"test":"node --test"}}

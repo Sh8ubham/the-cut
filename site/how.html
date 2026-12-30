@@ -69,8 +69,17 @@
 <li><strong>Reason to stop:</strong> if the plain page brings in as many first episodes, the game is not worth its cost.</li>
 </ul>
 
+<h2>The three agents</h2>
+<p>After you cut your own scene, you can ask three open-source AI models to read it. Each has one job and sees only what that job needs.</p>
+<ul>
+<li><strong>The first listener</strong> gets only the text before your cut. It says what it is waiting to find out and quotes the line that made it ask.</li>
+<li><strong>The checker</strong> compares that with the question you wrote, and looks for where the story answers it. If the ending did not land, it can pick one other cut, and a new listener hears that version from the start.</li>
+<li><strong>The scout</strong> writes a short brief in English, so an editor who does not read German, French or Spanish can follow the scene.</li>
+</ul>
+<p>They are separate because a reader who has seen the answer cannot tell you whether the ending works. The code rejects any quote that is not in your text. No agent gives a score, and one AI reader is not an audience.</p>
+<p>The models are gpt-oss-20b, gpt-oss-120b and Qwen3.8-27B, all under the Apache 2.0 licence. They run at Groq, a company in the US. Your scene is sent only when you press the button, and this site keeps no copy. Groq says it <a href="https://console.groq.com/docs/your-data">does not keep requests by default</a>, but may log them for up to 30 days to fix faults or investigate abuse. The <a href="https://github.com/Sh8ubham/the-cut/blob/main/site/api/_crew.mjs">agent code is public</a>.</p>
 <h2>How it was built</h2>
-<p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The site itself makes no AI calls. It never sends or stores a scene you paste. The voice comes from your browser. If the browser only has an online voice, the page asks before it reads your scene with it.</p>
+<p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The nine scenes use no AI while you play. AI runs only if you cut your own scene and ask the agents to read it. The voice comes from your browser. If the browser only has an online voice, the page asks before it reads your scene with it.</p>
 <p><a href="https://github.com/Sh8ubham/the-cut">Read the code and the counting method</a>.</p>
 <h2>Sources</h2>
 <p>The novels are in the public domain. The transcriptions come from German, French and Spanish <a href="https://wikisource.org/">Wikisource</a>, whose contributors share their work under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Long paragraphs are shortened, and every omission is marked […].</p>

@@ -201,6 +201,46 @@ function end(lang) {
     h("p", {}, h("a", { href: "#/" }, t.again))));
 }
 
+/* ---------- the three agents ---------- */
+let crewOn = false;
+const crewReady = fetch("api/agents").then((r) => (r.ok ? r.json() : { on: false })).then((r) => { crewOn = r.on === true; }).catch(() => {});
+
+function crewBlock(event, t, lang) {
+  const c = t.crew, field = (label, value, l) => [h("dt", {}, label), h("dd", { lang: l }, value)];
+  const block = (title, job, ...rows) => h("section", { class: "agent" }, h("h3", {}, title), h("p", { class: "small" }, `${job} ${c.madeBy(event.model)}`), rows);
+  const listener = () => h("dl", {}, field(event.leftOpen ? c.wants : c.nothing, event.waitingFor), field(c.because, event.quote, lang));
+  if (event.agent === "listener") return block(c.listener, c.listenerJob, listener());
+  if (event.agent === "checker") return block(c.checker, c.checkerJob, h("p", { class: "finding" }, `${c.match[event.match]} ${c.answered[event.answered]}`), h("p", {}, event.note));
+  if (event.agent === "relisten") return block(c.relisten(event.cut + 1), c.relistenJob, listener());
+  if (event.agent === "scout") return block(c.scout, c.scoutJob, h("dl", {}, field(c.story, event.story, "en"), field(c.ending, event.ending, "en"), field(c.ask, event.askWriter, "en"), field(c.rights, event.rights, "en")));
+  if (event.agent === "error") return h("p", { class: "error" }, event.busy ? c.busy : c.failed);
+  return null;
+}
+function crewSection(own, lang, u, t) {
+  const c = t.crew, results = h("div", {}, (own.crew || []).map((e) => crewBlock(e, t, lang)));
+  const caveat = h("p", { class: "small", hidden: !own.crew?.length }, c.caveat);
+  const button = h("button", { class: "btn", type: "button" }, own.crew?.length ? c.again : c.run);
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    button.disabled = true; button.textContent = c.running; say(c.running);
+    const events = (own.crew = []); results.replaceChildren();
+    const add = (e) => { if (e.agent === "done") return; events.push(e); const el = crewBlock(e, t, lang); if (el) { results.append(el); say(el.textContent); } };
+    try {
+      const r = await fetch("api/agents", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang, ui: u, beats: own.beats, cut: own.cut, question: own.question, rights: own.rights }) });
+      if (!r.ok) throw Object.assign(new Error("agents"), { busy: r.status === 429 });
+      const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let rest = "", ended = false;
+      for (let part; !(part = await reader.read()).done; ) {
+        const lines = (rest + part.value).split("\n"); rest = lines.pop();
+        for (const line of lines) if (line) { const e = JSON.parse(line); ended ||= e.agent === "done" || e.agent === "error"; add(e); }
+      }
+      if (!ended) add({ agent: "error" });
+    } catch (error) { add({ agent: "error", busy: error.busy }); }
+    caveat.hidden = false; button.disabled = false; button.textContent = c.again;
+  });
+  return h("section", { class: "block" }, h("h2", {}, c.title), h("p", { style: "margin-top:.75rem" }, c.lead), h("p", { class: "small" }, c.consent), button, results, caveat);
+}
+
 /* ---------- your own scene ---------- */
 function write(lang) {
   const u = ui(lang), t = STRINGS[u];
@@ -244,12 +284,12 @@ function write(lang) {
       const qErr = h("p", { class: "error", hidden: true, role: "alert" }), rErr = h("p", { class: "error", hidden: true, role: "alert" });
       const q = h("input", { type: "text", id: "question", maxlength: 200, lang });
       q.value = own.question; q.addEventListener("input", () => (own.question = q.value));
-      const make = () => {
+      const make = async () => {
         qErr.hidden = !!own.question.trim(); rErr.hidden = !!own.rights;
         qErr.textContent = t.questionMissing; rErr.textContent = t.rightsMissing;
         if (!own.question.trim()) return q.focus();
         if (!own.rights) return app.querySelector("input[type=radio]").focus();
-        own.done = true; again(true); window.scrollTo(0, 0);
+        own.done = true; own.crew = null; await crewReady; again(true); window.scrollTo(0, 0);
       };
       nodes.push(h("main", {}, title, h("div", { style: "height:1.25rem" }), sheet, gap, facts,
         h("label", { for: "question" }, t.question), q, qErr,
@@ -263,7 +303,8 @@ function write(lang) {
       nodes.push(h("main", {}, title, h("p", { class: "lead" }, own.question.trim()), sheet, gap, facts, box,
         h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: (e) => copy(text, e.currentTarget, t, (m) => { notice.textContent = m; notice.hidden = false; box.select(); }) }, t.copy),
           h("button", { class: "btn quiet", type: "button", onclick: () => { state.own = null; again(true); window.scrollTo(0, 0); } }, t.edit)),
-        h("p", { style: "margin-top:1.25rem;max-width:36rem" }, t.prototype)));
+        h("p", { style: "margin-top:1.25rem;max-width:36rem" }, t.prototype),
+        crewOn && crewSection(own, lang, u, t)));
     }
   }
   show(lang, u, `${t.writeTitle}: The Cut`, ...nodes, foot());
