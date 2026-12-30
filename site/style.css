@@ -67,6 +67,8 @@ a{color:inherit;text-underline-offset:.2em}
 .pencil.friend{color:var(--ink)}
 .gap .pencil{margin-top:0}
 
+.voice{margin:.8rem 0 0}
+
 /* Result and own scene */
 .lead{font-size:1.25rem;max-width:36rem;margin:1rem 0 1.5rem}
 .block{border-top:2px solid var(--ink);margin-top:2.25rem;padding-top:1.5rem}

@@ -57,6 +57,7 @@
 <li>Two of the 24 serials are volumes of the same novel, so they are not fully independent.</li>
 <li>I found too few marked breaks in French and Spanish to test, only 23.</li>
 <li>The Spanish novel ran in Madrid. I looked for a Mexican serial with its breaks marked and did not find one, so a Mexican launch needs local texts.</li>
+<li>The site counts nothing yet, so the test below needs consent-based tracking first.</li>
 <li>No writers have tested the site yet. Its native-language text and English translations were made with AI and need a native reader.</li>
 </ul>
 
@@ -69,7 +70,7 @@
 </ul>
 
 <h2>How it was built</h2>
-<p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The site itself makes no AI calls. Scenes you paste stay in your browser, and the voice comes from your device or browser. Some browsers, including Chrome, may send the text to their own online service to read it aloud.</p>
+<p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The site itself makes no AI calls. It never sends or stores a scene you paste. The voice comes from your browser. If the browser only has an online voice, the page asks before it reads your scene with it.</p>
 <p><a href="https://github.com/Sh8ubham/the-cut">Read the code and the counting method</a>.</p>
 <h2>Sources</h2>
 <p>The novels are in the public domain. The transcriptions come from German, French and Spanish <a href="https://wikisource.org/">Wikisource</a>, whose contributors share their work under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Long paragraphs are shortened, and every omission is marked […].</p>

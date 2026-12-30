@@ -54,19 +54,23 @@ const synth = window.speechSynthesis;
 let speaking = null;
 synth?.getVoices();
 function stopVoice() { synth?.cancel(); speaking?.(); speaking = null; }
-async function voiceFor(lang) {
+async function voiceFor(lang, preferLocal) {
   if (!synth) return null;
-  const find = () => synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)).sort((a, b) => /natural|google|online/i.test(b.name) - /natural|google|online/i.test(a.name))[0];
+  const find = () => synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)).sort((a, b) => preferLocal ? b.localService - a.localService : /natural|google|online/i.test(b.name) - /natural|google|online/i.test(a.name))[0];
   if (synth.getVoices().length) return find() || null;
   await new Promise((r) => { synth.addEventListener("voiceschanged", r, { once: true }); setTimeout(r, 1200); });
   return find() || null;
 }
-function listenButton(label, texts, lang, t, notice, quiet = true) {
+// `mine` marks a writer's own text: use a voice on this device, and ask before using an online one.
+let onlineAllowed = false;
+function listenButton(label, texts, lang, t, notice, { quiet = true, mine = false } = {}) {
   const button = h("button", { class: quiet ? "btn quiet" : "btn", type: "button", onclick: async () => {
     if (button.dataset.on) return stopVoice();
     stopVoice();
-    const voice = await voiceFor(lang);
+    const voice = await voiceFor(lang, mine);
     if (!voice) { notice.textContent = t.noVoice((STRINGS.en.langNames || {})[lang]); notice.hidden = false; return; }
+    if (mine && !voice.localService && !onlineAllowed) { onlineAllowed = true; notice.textContent = t.onlineVoice; notice.hidden = false; return; }
+    notice.hidden = true;
     const u = new SpeechSynthesisUtterance(texts.join("\n").replace(/\[…\]/g, " "));
     u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
     const done = () => { button.textContent = label; delete button.dataset.on; if (speaking === done) speaking = null; };
@@ -167,7 +171,7 @@ function scene(lang, n) {
           n < 3 ? h("a", { class: "btn", href: `#/${lang}/${n + 1}` }, t.next) : h("a", { class: "btn", href: `#/${lang}/end` }, t.finish),
           listenButton(t.listen, ending(cut), u, t, notice),
           !c.exact && listenButton(t.listenPrinted, ending(round.cut), u, t, notice)),
-        notice),
+        h("p", { class: "small voice" }, t.synthetic), notice),
       cut < last && h("div", { class: "strip bottom" }, piece(cut + 1, last + 1)),
     ];
   }
@@ -232,8 +236,8 @@ function write(lang) {
     const ending = own.beats.slice(Math.max(0, own.cut - 1), own.cut + 1);
     const sheet = h("div", { class: "strip top" }, ending.map((b, i) => [h("p", { lang }, b), i < ending.length - 1 && h("div", { class: "nocut" })]));
     const gap = h("section", { class: "gap" }, h("p", { class: "display", lang }, CONTINUED[lang]),
-      h("div", { class: "row", style: "margin-top:1rem" }, listenButton(t.listen, ending, lang, t, notice, false),
-        h("button", { class: "btn quiet", type: "button", onclick: () => { own.cut = null; own.done = false; again(true); } }, t.recut)), notice);
+      h("div", { class: "row", style: "margin-top:1rem" }, listenButton(t.listen, ending, lang, t, notice, { quiet: false, mine: true }),
+        h("button", { class: "btn quiet", type: "button", onclick: () => { own.cut = null; own.done = false; again(true); } }, t.recut)), h("p", { class: "small voice" }, t.synthetic), notice);
     const d = describeScene(own.beats, own.cut);
     const facts = h("ul", { class: "facts" }, [`${t.length(d.minutes.toLocaleString(u, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), d.words)} ${t.lengthNote}`, t.kinds[d.kind], t.held(d.heldBack)].map((x) => h("li", {}, x)));
     if (!own.done) {
