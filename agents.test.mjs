@@ -84,3 +84,12 @@ test("agent text exists in all four languages", () => {
   const shape = (o) => Object.entries(o).map(([k, v]) => (v && typeof v === "object" ? [k, shape(v)] : k));
   for (const l of ["de", "fr", "es"]) assert.deepEqual(shape(STRINGS[l].crew), shape(STRINGS.en.crew));
 });
+test("the endpoint stays off until a host, address and key are all set", async () => {
+  const { default: handler } = await import("./site/api/agents.mjs");
+  const get = async (method = "GET") => { let out; const res = { setHeader() {}, status(n) { this.code = n; return this; }, json(o) { out = { code: this.code, ...o }; } }; await handler({ method, headers: {}, body }, res); return out; };
+  const names = ["AGENTS_API_URL", "AGENTS_API_KEY", "AGENTS_HOST"]; const old = names.map((n) => process.env[n]);
+  try {
+    for (const missing of names) { names.forEach((n) => (process.env[n] = n === missing ? "" : "x")); assert.deepEqual(await get(), { code: 200, host: "" }); assert.equal((await get("POST")).code, 503); }
+    names.forEach((n) => (process.env[n] = "x")); assert.deepEqual(await get(), { code: 200, host: "x" });
+  } finally { names.forEach((n, i) => (old[i] === undefined ? delete process.env[n] : (process.env[n] = old[i]))); }
+});

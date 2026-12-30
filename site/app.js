@@ -202,8 +202,8 @@ function end(lang) {
 }
 
 /* ---------- the three agents ---------- */
-let crewOn = false;
-const crewReady = fetch("api/agents").then((r) => (r.ok ? r.json() : { on: false })).then((r) => { crewOn = r.on === true; }).catch(() => {});
+let crewHost = ""; // empty means the agents are off
+const crewReady = fetch("api/agents").then((r) => (r.ok ? r.json() : {})).then((r) => { crewHost = r.host || ""; }).catch(() => {});
 
 function crewBlock(event, t, lang) {
   const c = t.crew, field = (label, value, l) => [h("dt", {}, label), h("dd", { lang: l }, value)];
@@ -238,7 +238,7 @@ function crewSection(own, lang, u, t) {
     } catch (error) { add({ agent: "error", busy: error.busy }); }
     caveat.hidden = false; button.disabled = false; button.textContent = c.again;
   });
-  return h("section", { class: "block" }, h("h2", {}, c.title), h("p", { style: "margin-top:.75rem" }, c.lead), h("p", { class: "small" }, c.consent), button, results, caveat);
+  return h("section", { class: "block" }, h("h2", {}, c.title), h("p", { style: "margin-top:.75rem" }, c.lead), h("p", { class: "small" }, c.consent(crewHost)), button, results, caveat);
 }
 
 /* ---------- your own scene ---------- */
@@ -304,7 +304,7 @@ function write(lang) {
         h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: (e) => copy(text, e.currentTarget, t, (m) => { notice.textContent = m; notice.hidden = false; box.select(); }) }, t.copy),
           h("button", { class: "btn quiet", type: "button", onclick: () => { state.own = null; again(true); window.scrollTo(0, 0); } }, t.edit)),
         h("p", { style: "margin-top:1.25rem;max-width:36rem" }, t.prototype),
-        crewOn && crewSection(own, lang, u, t)));
+        crewHost && crewSection(own, lang, u, t)));
     }
   }
   show(lang, u, `${t.writeTitle}: The Cut`, ...nodes, foot());

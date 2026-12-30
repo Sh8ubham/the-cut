@@ -29,9 +29,9 @@ When a writer finishes their own scene, they can ask three agents to read it. No
 
 If the checker picks another cut, a new listener hears that version from the start. The code rejects any quote that is not in the text, and no agent gives a score.
 
-The models are open-weight and Apache 2.0 licensed: gpt-oss-20b, gpt-oss-120b and Qwen3.8-27B. They run on Groq's free plan, which has a daily limit. If the limit is reached, the rest of the site still works. The logic is in `site/api/_crew.mjs`, with no agent framework.
+The models are open-weight and Apache 2.0 licensed: gpt-oss-20b, gpt-oss-120b and Qwen3.8-27B. They run on a host chosen through settings, so no provider is built in. If the host's limit is reached, the rest of the site still works. The logic is in `site/api/_crew.mjs`, with no agent framework.
 
-To run it locally, put `GROQ_API_KEY=...` in `.env.local` (ignored by git), then run `node dev.mjs`. Without a key the agents section stays hidden.
+To run it locally, put the settings listed at the top of `site/api/agents.mjs` in `.env.local` (ignored by git), then run `node dev.mjs`. Without them the agents section stays hidden.
 
 ## The finding
 

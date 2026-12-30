@@ -20,7 +20,7 @@ export const STRINGS = {
     onlineVoice: "The only voice here is an online one, so your browser would send these two paragraphs to its voice service. Press the button again to allow that.",
     crew: {
       title: "Let three agents read it", lead: "Three open-source AI models each read your scene for one job. None of them gives a score.",
-      consent: "This sends the scene, your question and your rights answer to Groq, a company in the US that runs the models. This site keeps no copy.",
+      consent: (host) => `This sends the scene, your question and your rights answer to ${host}, the company that runs the models. This site keeps no copy.`,
       run: "Send it to the agents", running: "The agents are reading", again: "Send it again",
       listener: "The first listener", listenerJob: "Heard only the part before your cut.", wants: "Wants to know:", nothing: "Was not left waiting:", because: "Because of this line:",
       checker: "The checker", checkerJob: "Compared that with the question you wrote.",
@@ -73,7 +73,7 @@ export const STRINGS = {
     onlineVoice: "Hier gibt es nur eine Online-Stimme. Dein Browser würde diese zwei Absätze an seinen Sprachdienst senden. Drücke noch einmal, um das zu erlauben.",
     crew: {
       title: "Lass drei Agenten lesen", lead: "Drei quelloffene KI-Modelle lesen deine Szene, jedes mit einer eigenen Aufgabe. Keines vergibt Punkte.",
-      consent: "Dabei gehen die Szene, deine Frage und deine Angabe zu den Rechten an Groq, eine Firma in den USA, die die Modelle betreibt. Diese Website behält keine Kopie.",
+      consent: (host) => `Dabei gehen die Szene, deine Frage und deine Angabe zu den Rechten an ${host}, die Firma, die die Modelle betreibt. Diese Website behält keine Kopie.`,
       run: "An die Agenten senden", running: "Die Agenten lesen", again: "Noch einmal senden",
       listener: "Die erste Zuhörerin", listenerJob: "Kennt nur den Teil vor deinem Schnitt.", wants: "Will wissen:", nothing: "Wartet auf nichts:", because: "Wegen dieser Stelle:",
       checker: "Der Prüfer", checkerJob: "Hat das mit deiner Frage verglichen.",
@@ -125,7 +125,7 @@ export const STRINGS = {
     onlineVoice: "La seule voix disponible ici est en ligne. Votre navigateur enverrait ces deux paragraphes à son service vocal. Appuyez encore une fois pour l’autoriser.",
     crew: {
       title: "Faites lire trois agents", lead: "Trois modèles d’IA open source lisent votre scène, chacun avec une seule tâche. Aucun ne donne de note.",
-      consent: "La scène, votre question et votre réponse sur les droits sont envoyées à Groq, une société américaine qui fait tourner les modèles. Ce site n’en garde pas de copie.",
+      consent: (host) => `La scène, votre question et votre réponse sur les droits sont envoyées à ${host}, la société qui fait tourner les modèles. Ce site n’en garde pas de copie.`,
       run: "Envoyer aux agents", running: "Les agents lisent", again: "Envoyer à nouveau",
       listener: "Le premier auditeur", listenerJob: "Il ne connaît que la partie avant votre coupure.", wants: "Il veut savoir :", nothing: "Il n’attend rien :", because: "À cause de ce passage :",
       checker: "Le vérificateur", checkerJob: "Il a comparé cela à votre question.",
@@ -177,7 +177,7 @@ export const STRINGS = {
     onlineVoice: "Aquí solo hay una voz en línea. Tu navegador enviaría estos dos párrafos a su servicio de voz. Pulsa otra vez para permitirlo.",
     crew: {
       title: "Deja que la lean tres agentes", lead: "Tres modelos de IA de código abierto leen tu escena, cada uno con una sola tarea. Ninguno pone nota.",
-      consent: "La escena, tu pregunta y tu respuesta sobre los derechos se envían a Groq, una empresa de EE. UU. que ejecuta los modelos. Este sitio no guarda copia.",
+      consent: (host) => `La escena, tu pregunta y tu respuesta sobre los derechos se envían a ${host}, la empresa que ejecuta los modelos. Este sitio no guarda copia.`,
       run: "Enviar a los agentes", running: "Los agentes están leyendo", again: "Enviar otra vez",
       listener: "El primer oyente", listenerJob: "Solo conoce la parte anterior a tu corte.", wants: "Quiere saber:", nothing: "No se quedó esperando nada:", because: "Por esta frase:",
       checker: "El revisor", checkerJob: "Lo comparó con la pregunta que escribiste.",
