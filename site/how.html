@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How The Cut works</title>
+<meta name="description" content="Why a game about 19th-century cliffhangers could help find audio-series writers in new languages, what the old magazines really did, and what is still untested.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Sansita:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="doc">
+<header class="bar"><a class="name" href="./">The Cut</a><div class="right"><a href="./#/de/1">Play a scene</a></div></header>
+<main>
+<h1>An audition writers would do for fun</h1>
+<p class="lead">Pocket FM is hiring for a new business built on writers in Europe and Latin America. The Cut gives those writers a reason to come forward, and shows whether they can end an episode.</p>
+
+<h2>The problem</h2>
+<p>The obvious plan is to scrape a list of authors and message them. In Germany, France and Mexico that has three problems.</p>
+<ul>
+<li><strong>It can be illegal.</strong> German law treats advertising email without prior consent as an <a href="https://www.gesetze-im-internet.de/uwg_2004/__7.html">unreasonable nuisance</a>, with no exception for business recipients.</li>
+<li><strong>It looks like a scam.</strong> <a href="https://writerbeware.blog/2026/08/28/production-companies-literary-agents-foreign-languages-ai-driven-scams-continue-to-morph/">Writer Beware</a> now tells authors that unsolicited messages full of detailed praise for their book are typical of AI-written scams.</li>
+<li><strong>It tells you little about fit.</strong> A good novelist may never have ended a chapter so that someone presses play again.</li>
+</ul>
+
+<h2>The idea</h2>
+<ol>
+<li>A writer reads a scene from a real serial novel and chooses where to stop it.</li>
+<li>The page splits and shows where the magazine stopped.</li>
+<li>They send a friend a challenge link. That is how it could spread through writing groups without a bot posting in them.</li>
+<li>They cut a scene of their own, hear it stop, say what the listener is waiting for, and say who holds the audio rights.</li>
+</ol>
+<p>The last step gives an editor what a cold list cannot: a writing sample, proof of the skill, the rights position, and a person who chose to be there.</p>
+
+<h2>What the old magazines really did</h2>
+<p>You might expect these breaks to land on questions and shocks. I split 24 serials from the German weekly <em>Die Gartenlaube</em> back into their printed parts and compared the last paragraph of each part with ordinary paragraphs in the same serials.</p>
+<div class="sheet"><table>
+<thead><tr><th scope="col">How the paragraph ends</th><th scope="col">At a printed break</th><th scope="col">Elsewhere</th></tr></thead>
+<tbody>
+<tr><td>Narration</td><td class="n">61.2%</td><td class="n">38.4%</td></tr>
+<tr><td>Exclamation</td><td class="n">17.0%</td><td class="n">18.9%</td></tr>
+<tr><td>Someone speaking</td><td class="n">12.0%</td><td class="n">22.0%</td></tr>
+<tr><td>Breaking off with a dash or dots</td><td class="n">6.3%</td><td class="n">6.1%</td></tr>
+<tr><td>Question</td><td class="n">3.5%</td><td class="n">14.6%</td></tr>
+</tbody></table></div>
+<p>Only 11 of 317 breaks ended on a question. Questions were rarer at the break in 23 of the 24 serials. The gap is 11 points, with a 95% range of 8 to 14 points when I resample whole serials.</p>
+<p>So a tool that rewards question marks would teach writers a habit these magazines did not have. That is why The Cut describes an ending and never scores it.</p>
+<p>The parts were also long. The middle one ran to about 4,300 words, or 29 minutes at 150 words a minute. Pocket FM says its episodes <a href="https://sherpa.pocketfm.com/academy/faqs">usually run 8 to 12 minutes</a>. A writer moving to audio needs two or three good endings where a magazine needed one.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li>The breaks show where a magazine stopped. They do not show what kept readers, and I have no sales or retention data for them.</li>
+<li>Many parts ended with a chapter, and chapters tend to end quietly. Some of the gap may come from that.</li>
+<li>I sorted endings by punctuation, not by judging what each one means. A quiet line can still leave a big question open.</li>
+<li>Two of the 24 serials are volumes of the same novel, so they are not fully independent.</li>
+<li>I found too few marked breaks in French and Spanish to test, only 23.</li>
+<li>The Spanish novel ran in Madrid. I looked for a Mexican serial with its breaks marked and did not find one, so a Mexican launch needs local texts.</li>
+<li>No writers have tested the site yet. Its native-language text and English translations were made with AI and need a native reader.</li>
+</ul>
+
+<h2>How I would test it</h2>
+<p>First, ask 10 writers in each language to play and talk aloud. Then run it with writing groups that agree to host it, next to a plain sign-up page that asks for a sample.</p>
+<ul>
+<li><strong>Main measure:</strong> the share of visitors who publish a first episode within 14 days.</li>
+<li><strong>Check on quality:</strong> listeners hear endings without knowing the source and choose whether to play the next part.</li>
+<li><strong>Reason to stop:</strong> if the plain page brings in as many first episodes, the game is not worth its cost.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>I built it with Claude Code. A Python script pulls each novel from Wikisource, keeps the printed parts apart, and refuses to build a scene if a page is missing or a line does not match the source. The site itself makes no AI calls. Scenes you paste stay in your browser, and the voice comes from your device or browser. Some browsers, including Chrome, may send the text to their own online service to read it aloud.</p>
+<p><a href="https://github.com/Sh8ubham/the-cut">Read the code and the counting method</a>.</p>
+<h2>Sources</h2>
+<p>The novels are in the public domain. The transcriptions come from German, French and Spanish <a href="https://wikisource.org/">Wikisource</a>, whose contributors share their work under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Long paragraphs are shortened, and every omission is marked […].</p>
+</main>
+<footer><p>An independent project by Kumar Shubham, not made or endorsed by Pocket FM.</p></footer>
+</div>
+<script>document.documentElement.dataset.paper = "fr";</script>
+</body>
+</html>

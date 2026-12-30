@@ -1,0 +1,314 @@
+{
+ "source": "Die Gartenlaube",
+ "kinds": {
+  "question": {
+   "count": 11,
+   "breaks": 317,
+   "at_cut": 0.035,
+   "elsewhere": 0.146,
+   "diff_ci95": [
+    -0.138,
+    -0.084
+   ],
+   "p_two_sided": 0.0005,
+   "novels_lower": 23,
+   "novels": 24
+  },
+  "exclamation": {
+   "count": 54,
+   "breaks": 317,
+   "at_cut": 0.17,
+   "elsewhere": 0.189,
+   "diff_ci95": [
+    -0.085,
+    0.045
+   ],
+   "p_two_sided": 0.4344,
+   "novels_lower": 14,
+   "novels": 24
+  },
+  "breaks off": {
+   "count": 20,
+   "breaks": 317,
+   "at_cut": 0.063,
+   "elsewhere": 0.061,
+   "diff_ci95": [
+    -0.025,
+    0.034
+   ],
+   "p_two_sided": 0.9373,
+   "novels_lower": 14,
+   "novels": 24
+  },
+  "speech": {
+   "count": 38,
+   "breaks": 317,
+   "at_cut": 0.12,
+   "elsewhere": 0.22,
+   "diff_ci95": [
+    -0.135,
+    -0.065
+   ],
+   "p_two_sided": 0.0005,
+   "novels_lower": 22,
+   "novels": 24
+  },
+  "narration": {
+   "count": 194,
+   "breaks": 317,
+   "at_cut": 0.612,
+   "elsewhere": 0.384,
+   "diff_ci95": [
+    0.152,
+    0.309
+   ],
+   "p_two_sided": 0.0005,
+   "novels_lower": 1,
+   "novels": 24
+  }
+ },
+ "open_endings": {
+  "count": 85,
+  "breaks": 317,
+  "at_cut": 0.268,
+  "elsewhere": 0.396,
+  "diff_ci95": [
+   -0.209,
+   -0.054
+  ],
+  "p_two_sided": 0.0005,
+  "novels_lower": 17,
+  "novels": 24
+ },
+ "without_letters_novel": {
+  "question": {
+   "count": 11,
+   "breaks": 305,
+   "at_cut": 0.036,
+   "elsewhere": 0.146,
+   "diff_ci95": [
+    -0.137,
+    -0.083
+   ],
+   "p_two_sided": 0.0005,
+   "novels_lower": 22,
+   "novels": 23
+  },
+  "narration": {
+   "count": 184,
+   "breaks": 305,
+   "at_cut": 0.603,
+   "elsewhere": 0.387,
+   "diff_ci95": [
+    0.142,
+    0.294
+   ],
+   "p_two_sided": 0.0005,
+   "novels_lower": 1,
+   "novels": 23
+  }
+ },
+ "median_words_per_instalment": 4292,
+ "instalments_counted": 342,
+ "serials": [
+  [
+   "de",
+   "Bruderpflicht",
+   1881,
+   9
+  ],
+  [
+   "de",
+   "Das erste Jahr im neuen Haushalt",
+   1887,
+   12
+  ],
+  [
+   "de",
+   "Das Eulenhaus",
+   1888,
+   23
+  ],
+  [
+   "de",
+   "Der Klosterjäger",
+   1892,
+   9
+  ],
+  [
+   "de",
+   "Der laufende Berg",
+   1896,
+   19
+  ],
+  [
+   "de",
+   "Die Braut in Trauer",
+   1883,
+   10
+  ],
+  [
+   "de",
+   "Die Herrin von Arholt",
+   1884,
+   8
+  ],
+  [
+   "de",
+   "Die Lora-Nixe",
+   1886,
+   8
+  ],
+  [
+   "de",
+   "Die Martinsklause/I",
+   1894,
+   12
+  ],
+  [
+   "de",
+   "Die Martinsklause/II",
+   1894,
+   15
+  ],
+  [
+   "de",
+   "Die Perle (Bernhard)",
+   1894,
+   18
+  ],
+  [
+   "de",
+   "Ein armes Mädchen",
+   1884,
+   15
+  ],
+  [
+   "de",
+   "Eine unbedeutende Frau",
+   1891,
+   19
+  ],
+  [
+   "de",
+   "Goldelse",
+   1866,
+   17
+  ],
+  [
+   "de",
+   "Götzendienst",
+   1887,
+   11
+  ],
+  [
+   "de",
+   "Lumpenmüllers Lieschen",
+   1878,
+   12
+  ],
+  [
+   "de",
+   "Madonna im Rosenhag",
+   1890,
+   10
+  ],
+  [
+   "de",
+   "Recht und Liebe",
+   1882,
+   9
+  ],
+  [
+   "de",
+   "Salvatore",
+   1884,
+   10
+  ],
+  [
+   "de",
+   "Sankt Michael/II",
+   1886,
+   11
+  ],
+  [
+   "de",
+   "Schwertlilie/I",
+   1893,
+   11
+  ],
+  [
+   "de",
+   "Um fremde Schuld",
+   1894,
+   15
+  ],
+  [
+   "de",
+   "Um hohen Preis",
+   1878,
+   28
+  ],
+  [
+   "de",
+   "Weltflüchtig",
+   1892,
+   6
+  ],
+  [
+   "es",
+   "La Fe del Amor",
+   1870,
+   2
+  ],
+  [
+   "fr",
+   "Antonia",
+   1862,
+   3
+  ],
+  [
+   "fr",
+   "Césarine Dietrich",
+   1870,
+   1
+  ],
+  [
+   "fr",
+   "La Ville noire",
+   1860,
+   2
+  ],
+  [
+   "fr",
+   "Le Dernier Amour",
+   1866,
+   3
+  ],
+  [
+   "fr",
+   "Malgrétout",
+   1870,
+   3
+  ],
+  [
+   "fr",
+   "Mauprat",
+   1837,
+   3
+  ],
+  [
+   "fr",
+   "Tamaris",
+   1862,
+   3
+  ],
+  [
+   "fr",
+   "Valvèdre",
+   1861,
+   3
+  ]
+ ],
+ "not_tested": "French and Spanish: too few breaks (23)"
+}

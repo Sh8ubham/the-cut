@@ -1,0 +1,96 @@
+/* Serial parts were sold in coloured paper wrappers. Each language gets its own wrapper. */
+:root{--ink:#221a7a;--sheet:#fff;--red:#c4122f;--paper:#8ed3bf;--deep:#5fb59d;
+  --display:"Sansita","Trebuchet MS",sans-serif;--text:"Literata",Georgia,serif}
+[data-paper=fr]{--paper:#f8cf4a;--deep:#e3b21c}
+[data-paper=es]{--paper:#f6a5b8;--deep:#e67f98}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.6 var(--text);min-height:100vh;background:var(--paper);transition:background-color .4s}
+#app{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 5rem}
+h1,h2,.display{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7vw,3.6rem)}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+p{margin:0 0 1rem}
+a{color:inherit;text-underline-offset:.2em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2rem}
+.bar .name{white-space:nowrap;font:800 1.35rem/1 var(--display);text-decoration:none}
+.bar .right{display:flex;gap:1.25rem;align-items:center;font-size:1rem}
+.plain{font:inherit;color:inherit;background:none;border:0;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.btn{font:700 1.15rem/1.2 var(--display);color:#fff;background:var(--ink);border:2px solid var(--ink);border-radius:.4rem;padding:.8rem 1.2rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn:hover{background:#372db0;border-color:#372db0}.btn.quiet:hover{background:var(--deep);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.small{font-size:1rem}
+
+/* Home */
+.opening{background:var(--sheet);padding:clamp(1.25rem,5vw,2.75rem);padding-bottom:2.5rem;margin:0 0 .5rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.1rem),0 100%)}
+.opening p{margin:0}
+.opening .last{font-size:clamp(1.6rem,5.6vw,2.6rem);line-height:1.25;font-weight:600;text-wrap:balance}
+.opening .gloss{margin-top:1rem}
+.stopped{margin:1.6rem 0 2.4rem;max-width:36rem}
+.wrappers{display:grid;gap:.6rem;margin:1.1rem 0 2.2rem;padding:0;list-style:none}
+.wrappers a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;text-decoration:none;padding:1rem 1.2rem;border:2px solid var(--ink);background:var(--w);transition:transform .15s}
+.wrappers a:hover{transform:translateX(.5rem)}
+.wrappers b{font:800 1.7rem/1.1 var(--display)}
+
+/* Scene */
+.source{margin:.4rem 0 1rem}
+.context{margin:0 0 1.5rem;max-width:36rem}
+.strip{background:var(--sheet);padding:clamp(1.1rem,4.5vw,2.4rem);position:relative}
+.strip p{margin:0;white-space:pre-line;hyphens:auto}
+.cutline{display:flex;align-items:center;gap:.7rem;width:100%;min-height:2.75rem;padding:0;margin:.1rem 0;border:0;background:none;color:var(--ink);font:700 1rem/1 var(--display);cursor:pointer}
+.cutline::before,.cutline::after{content:"";height:0;border-top:2px dashed currentColor;opacity:.32;flex:1}
+.cutline::before{flex:0 0 1.2rem}
+.cutline span{opacity:.72}
+.cutline:hover,.cutline:focus-visible{color:var(--red)}
+.cutline:hover::before,.cutline:hover::after,.cutline:hover span,.cutline:focus-visible span{opacity:1}
+.nocut{height:1.4rem}
+.omitted{padding:.2rem 0 1rem}
+
+/* The cut itself: the sheet comes apart and the wrapper shows through. */
+.top{padding-bottom:2.6rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.2rem),0 100%)}
+.bottom{padding-top:2.6rem;clip-path:polygon(0 1.2rem,100% 0,100% 100%,0 100%)}
+.gap{padding:1.5rem 0 1.75rem}
+.gap .display{font-size:clamp(1.9rem,7.5vw,3.3rem)}
+.gap .verdict{font-weight:600;margin:1rem 0 .4rem}
+.gap .note{max-width:36rem}
+.falling{animation:fall .75s cubic-bezier(.3,.1,.2,1) both;transform-origin:0 0}
+.opened{animation:open .5s .3s both}
+@keyframes fall{from{transform:translateY(calc(-1 * var(--drop,16rem)))}55%{transform:translateY(.6rem) rotate(1.1deg)}to{transform:none}}
+@keyframes open{from{opacity:0}to{opacity:1}}
+.pencil{color:var(--red);font:700 1.05rem/1.2 var(--display);margin:.7rem 0 1rem}
+.pencil svg{display:block;width:100%;height:.8rem;margin-bottom:.25rem;overflow:visible}
+.pencil path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pencil.friend{color:var(--ink)}
+.gap .pencil{margin-top:0}
+
+/* Result and own scene */
+.lead{font-size:1.25rem;max-width:36rem;margin:1rem 0 1.5rem}
+.block{border-top:2px solid var(--ink);margin-top:2.25rem;padding-top:1.5rem}
+label,legend{font:700 1.2rem/1.3 var(--display);display:block;padding:0}
+textarea,input[type=text]{width:100%;font:400 1.125rem/1.6 var(--text);color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:.4rem;padding:.8rem 1rem;margin:.5rem 0 .35rem}
+textarea{min-height:15rem;resize:vertical}
+fieldset{border:0;margin:1.5rem 0;padding:0}
+fieldset label{font:400 1.125rem/1.5 var(--text);display:flex;gap:.65rem;align-items:center;min-height:2.75rem;cursor:pointer}
+input[type=radio]{width:1.25rem;height:1.25rem;accent-color:var(--ink);margin:0;flex:none}
+.error{color:#8c0a20;background:#fff;border-left:5px solid var(--red);padding:.6rem .9rem;margin:.6rem 0 1rem}
+.facts{list-style:none;margin:1.25rem 0;padding:0}
+.facts li{padding:.55rem 0;border-top:1px solid var(--ink)}
+.copybox{min-height:9rem;font-size:1rem}
+footer{margin-top:3.5rem;font-size:1rem;max-width:36rem}
+
+/* How it works */
+.doc h2{margin:2.75rem 0 .75rem}
+.doc h1{margin-bottom:1rem}
+.doc p,.doc li{max-width:38rem}
+.doc ul,.doc ol{padding-left:1.3rem;margin:0 0 1rem}.doc li{margin-bottom:.5rem}
+.doc .sheet{background:var(--sheet);padding:clamp(1.1rem,4.5vw,2rem);margin:1.25rem 0;overflow-x:auto}
+.doc table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.45}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid #221a7a55}
+.doc th{font:700 1.05rem/1.3 var(--display)}
+.doc td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:30rem){.bar{margin-bottom:1.4rem}.bar .right{gap:.3rem 1rem;flex-wrap:wrap;justify-content:flex-end;font-size:.95rem}.btn{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
