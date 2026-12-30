@@ -1,8 +1,10 @@
 # The Cut
 
+**[Play it](https://the-cut-flame.vercel.app)**
+
 Real novels once ran in magazines, one part at a time. In this game you choose where to stop a scene, see where the magazine stopped it, then cut a scene of your own.
 
-It is a prototype of an opt-in way to find audio-series writers in German, French and Spanish. Writers show they can end an episode, instead of being scraped and cold-messaged. [How it works, what the data shows and what is untested](site/how.html).
+It is a prototype of an opt-in way to find audio-series writers in German, French and Spanish. Writers show they can end an episode, instead of being scraped and cold-messaged. [How it works, what the data shows and what is untested](https://the-cut-flame.vercel.app/how.html).
 
 An independent project by Kumar Shubham, not made or endorsed by Pocket FM.
 
